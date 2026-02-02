@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>College Meet</title>
+
+  <style>
+    body {
+      font-family: Arial;
+      text-align: center;
+      background: #0f172a;
+      color: white;
+    }
+
+    h2 {
+      margin-top: 20px;
+    }
+
+    input {
+      padding: 10px;
+      width: 200px;
+      border-radius: 5px;
+      border: none;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #3b82f6;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      margin-left: 5px;
+    }
+
+    button:hover {
+      background: #2563eb;
+    }
+
+   #meet {
+  margin-top: 20px;
+  height: 80vh;   /* 80% of screen height */
+  width: 95%;
+  margin-left: auto;
+  margin-right: auto;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+  </style>
+
+</head>
+
+<body>
+
+<h2>College Meet</h2>
+
+<p>Enter Room Name and Start Meeting</p>
+
+<input id="room" placeholder="Room Name">
+
+<button onclick="startMeeting()">Start</button>
+
+<div id="meet"></div>
+
+<script src="https://meet.jit.si/external_api.js"></script>
+
+<script>
+
+function startMeeting() {
+
+  const room = document.getElementById("room").value;
+
+  if (!room) {
+    alert("Please enter room name");
+    return;
+  }
+
+  const options = {
+    roomName: room,
+    width: "100%",
+    height: 500,
+    parentNode: document.querySelector('#meet'),
+  };
+
+  new JitsiMeetExternalAPI("meet.jit.si", options);
+}
+
+</script>
+
+</body>
+</html>
