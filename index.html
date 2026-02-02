@@ -6,83 +6,171 @@
   <style>
     body {
       font-family: Arial;
-      text-align: center;
       background: #0f172a;
       color: white;
+      text-align: center;
+      margin: 0;
+      padding: 0;
     }
 
-    h2 {
+    h1 {
       margin-top: 20px;
     }
 
+    .box {
+      background: #020617;
+      width: 90%;
+      max-width: 500px;
+      margin: 30px auto;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px black;
+    }
+
     input {
+      width: 90%;
       padding: 10px;
-      width: 200px;
+      margin: 8px 0;
       border-radius: 5px;
       border: none;
+      font-size: 14px;
     }
 
     button {
-      padding: 10px 20px;
-      background: #3b82f6;
-      color: white;
+      padding: 10px 15px;
+      margin: 5px;
       border: none;
       border-radius: 5px;
+      background: #3b82f6;
+      color: white;
       cursor: pointer;
-      margin-left: 5px;
+      font-size: 14px;
     }
 
     button:hover {
       background: #2563eb;
     }
 
-   #meet {
-  margin-top: 20px;
-  height: 80vh;   /* 80% of screen height */
-  width: 95%;
-  margin-left: auto;
-  margin-right: auto;
-  border-radius: 10px;
-  overflow: hidden;
-}
+    #linkBox {
+      margin-top: 10px;
+      background: #020617;
+      padding: 10px;
+      border-radius: 5px;
+      word-wrap: break-word;
+    }
 
+    ul {
+      text-align: left;
+      padding-left: 20px;
+    }
   </style>
-
 </head>
 
 <body>
 
-<h2>College Meet</h2>
+<h1>🎓 College Meet</h1>
 
-<p>Enter Room Name and Start Meeting</p>
+<div class="box">
 
-<input id="room" placeholder="Room Name">
+  <h3>Start / Join Meeting</h3>
 
-<button onclick="startMeeting()">Start</button>
+  <input id="username" placeholder="Your Name">
 
-<div id="meet"></div>
+  <input id="room" placeholder="Room Name">
 
-<script src="https://meet.jit.si/external_api.js"></script>
+  <input id="password" type="password" placeholder="Meeting Password">
+
+  <button onclick="startMeeting()">Start Meeting</button>
+
+  <button onclick="copyLink()">Copy Link</button>
+
+  <div id="linkBox"></div>
+
+</div>
+
+
+<div class="box">
+
+  <h3>📋 Attendance</h3>
+
+  <button onclick="showAttendance()">Show Attendance</button>
+
+  <ul id="attendance"></ul>
+
+</div>
+
 
 <script>
 
+let meetingLink = "";
+let attendanceList = [];
+
+
 function startMeeting() {
 
+  const name = document.getElementById("username").value;
   const room = document.getElementById("room").value;
+  const pass = document.getElementById("password").value;
 
-  if (!room) {
-    alert("Please enter room name");
+
+  if (!name || !room || !pass) {
+    alert("Please fill all fields");
     return;
   }
 
-  const options = {
-    roomName: room,
-    width: "100%",
-    height: 500,
-    parentNode: document.querySelector('#meet'),
-  };
 
-  new JitsiMeetExternalAPI("meet.jit.si", options);
+  const finalRoom = room + "_" + pass;
+
+
+  meetingLink = "https://meet.jit.si/" + finalRoom;
+
+
+  document.getElementById("linkBox").innerHTML =
+    "Meeting Link:<br>" + meetingLink;
+
+
+  attendanceList.push(name);
+
+
+  window.open(meetingLink, "_blank");
+
+}
+
+
+function copyLink() {
+
+  if (!meetingLink) {
+    alert("Start meeting first!");
+    return;
+  }
+
+  navigator.clipboard.writeText(meetingLink);
+
+  alert("Link copied!");
+}
+
+
+function showAttendance() {
+
+  const list = document.getElementById("attendance");
+
+  list.innerHTML = "";
+
+  if (attendanceList.length === 0) {
+    list.innerHTML = "<li>No one joined yet</li>";
+    return;
+  }
+
+
+  attendanceList.forEach(name => {
+
+    const li = document.createElement("li");
+    li.textContent = name;
+
+    list.appendChild(li);
+
+  });
+
 }
 
 </script>
